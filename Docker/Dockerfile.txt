@@ -1,0 +1,15 @@
+FROM python:3.11-slim 
+
+ENV PYTHONUNBUFFERED=1					# Prevent Python buffering (important for docker logs) 
+
+WORKDIR /app							# Working directory 
+
+COPY . .								# Copy files 
+
+RUN pip install --no-cache-dir flask	# Install Flask 
+
+RUN mkdir -p /var/log/pods 				# Optional log directory 
+
+EXPOSE 5000 							# Expose Flask port 
+
+CMD ["python", "app.py"] 				# Run the app 
